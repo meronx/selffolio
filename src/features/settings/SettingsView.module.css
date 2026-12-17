@@ -1,0 +1,59 @@
+@layer components {
+  .fieldNarrow {
+    max-width: 16rem;
+  }
+
+  .rateInput {
+    width: 9rem;
+    max-width: 100%;
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 12px;
+  }
+
+  .status {
+    margin-right: auto;
+  }
+
+  .saved {
+    font-size: var(--text-sm);
+    font-weight: 600;
+    color: var(--trend-up-text);
+  }
+
+  .overview {
+    margin: 0;
+    padding: clamp(16px, 2.2vw, 24px);
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+    gap: 20px;
+
+    & dt {
+      font-size: var(--text-xs);
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    & dd {
+      margin: 4px 0 0;
+      font-size: var(--text-base);
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    @media (max-width: 640px) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      padding: 14px 16px;
+      gap: 12px 14px;
+
+      & dd {
+        font-size: var(--text-sm);
+      }
+    }
+  }
+}

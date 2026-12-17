@@ -1,0 +1,65 @@
+.iconBtn {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: var(--tap-size);
+  height: var(--tap-size);
+  padding: 0 4px;
+  border-radius: var(--radius-md);
+  border: 1px solid transparent;
+  background-color: transparent;
+  color: var(--text-secondary);
+  flex-shrink: 0;
+  cursor: pointer;
+  transition: background-color 150ms var(--ease-out);
+
+  &:hover {
+    background-color: var(--bg-surface-muted);
+  }
+}
+
+.track {
+  position: relative;
+  width: 2.25rem;
+  height: 1.25rem;
+  padding: 0 5px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-start;
+  border-radius: var(--radius-pill);
+  background-color: var(--bg-surface-hover);
+  color: var(--text-muted);
+  transition: background-color 150ms var(--ease-out);
+
+  & svg {
+    opacity: 0;
+    transition: opacity 150ms var(--ease-out);
+  }
+}
+
+.knob {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background-color: var(--bg-surface);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
+  transition: transform 180ms var(--ease-out);
+}
+
+.trackOn {
+  background-color: var(--bg-surface-active);
+  color: var(--text-primary);
+
+  & svg {
+    opacity: 1;
+  }
+
+  & .knob {
+    transform: translateX(16px);
+    background-color: var(--text-on-color);
+  }
+}

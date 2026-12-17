@@ -1,0 +1,35 @@
+{
+  "name": "selffolio",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "engines": {
+    "node": ">=20.19"
+  },
+  "scripts": {
+    "rates:update": "node scripts/update-ecb-rates.mjs --force",
+    "predev": "node scripts/update-ecb-rates.mjs",
+    "prebuild": "node scripts/update-ecb-rates.mjs",
+    "dev": "vite --host 0.0.0.0 --port 3000",
+    "build": "vite build",
+    "preview": "vite preview",
+    "clean": "rm -rf dist",
+    "lint": "tsc --noEmit",
+    "demo:generate": "rolldown scripts/generate-demo-portfolio.ts --platform node --format esm --dir .tmp-demo-gen --entryFileNames generate.mjs && node .tmp-demo-gen/generate.mjs"
+  },
+  "dependencies": {
+    "@bufbuild/protobuf": "^2.17.0",
+    "@fontsource/inter": "5.3.1",
+    "@fontsource/jetbrains-mono": "^5.3.1",
+    "fflate": "^0.8.4",
+    "solid-js": "^1.9.5"
+  },
+  "devDependencies": {
+    "autoprefixer": "^10.4.21",
+    "postcss": "^8.5.3",
+    "rolldown": "1.4.0",
+    "typescript": "^7.0.2",
+    "vite": "^8.3.0",
+    "vite-plugin-solid": "^2.11.17"
+  }
+}

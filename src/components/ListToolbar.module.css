@@ -1,0 +1,21 @@
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-left: auto;
+  min-width: 0;
+
+  @media (max-width: 640px) {
+    width: 100%;
+    margin-left: 0;
+    justify-content: flex-start;
+
+    & select {
+      flex: 1 1 8rem;
+      min-width: 0;
+      max-width: 100%;
+    }
+  }
+}

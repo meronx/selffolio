@@ -1,0 +1,285 @@
+@layer components {
+  .detail {
+    gap: 20px;
+  }
+
+  .identity {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+
+    & > span {
+      font-family: var(--font-mono);
+      letter-spacing: 0.01em;
+    }
+  }
+
+  .empty,
+  .muted {
+    margin: 0;
+    font-size: var(--text-sm);
+    color: var(--text-muted);
+  }
+
+  .emptyBanner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px 14px;
+    padding: 12px 16px;
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-lg);
+    background-color: var(--bg-surface);
+  }
+
+  .filteredEmpty {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .priceForm {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 12px 14px;
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-lg);
+    background-color: var(--bg-surface-muted);
+  }
+
+  .priceFormRow {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 10px 12px;
+  }
+
+  .priceFormField {
+    flex: 1 1 11rem;
+    min-width: 0;
+  }
+
+  .marker {
+    cursor: pointer;
+    outline: none;
+
+    & .markerInner {
+      transform-box: fill-box;
+      transform-origin: center;
+      filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.18));
+      transition:
+        transform 140ms var(--ease-out),
+        filter 140ms var(--ease-out);
+    }
+
+    &:hover .markerInner,
+    &:focus-visible .markerInner,
+    &.markerActive .markerInner {
+      transform: scale(1.18);
+      filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.26));
+    }
+
+    &:focus-visible .markerFocusRing {
+      opacity: 1;
+    }
+  }
+
+  .markerFocusRing {
+    fill: none;
+    stroke: var(--accent-vivid);
+    stroke-width: 2;
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .eventTooltip {
+    position: absolute;
+    z-index: 5;
+    transform: translate(-50%, -100%);
+    padding: 10px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    min-width: 12.5rem;
+    max-width: min(20rem, calc(100% - 16px));
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-lg);
+    background-color: color-mix(in srgb, var(--bg-surface) 94%, transparent);
+    backdrop-filter: saturate(180%) blur(18px);
+    box-shadow: var(--shadow-modal);
+    color: var(--text-primary);
+    font-size: var(--text-xs);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+    pointer-events: none;
+  }
+
+  .eventTooltipBelow {
+    transform: translate(-50%, 0);
+  }
+
+  .tooltipDate {
+    font-size: var(--text-2xs);
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    color: var(--text-muted);
+  }
+
+  .tooltipRow {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+
+    & + .tooltipRow {
+      padding-top: 7px;
+      border-top: 1px solid var(--border-subtle);
+    }
+  }
+
+  .tooltipRowHead {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  .tooltipType {
+    font-weight: 600;
+  }
+
+  .tooltipAmount {
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    color: var(--text-primary);
+  }
+
+  .tooltipMuted {
+    color: var(--text-muted);
+  }
+
+  .kindBuy {
+    color: var(--trend-up-text);
+  }
+
+  .kindSell {
+    color: var(--trend-down-text);
+  }
+
+  .kindDividend {
+    color: var(--chart-5);
+  }
+
+  .kindDelivery {
+    color: var(--text-secondary);
+  }
+
+  .legend {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 16px;
+    font-size: var(--text-xs);
+    color: var(--text-muted);
+
+    & li {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+  }
+
+  .columns {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+
+    @media (max-width: 800px) {
+      grid-template-columns: 1fr;
+    }
+
+    @media (max-width: 640px) {
+      gap: 14px;
+    }
+  }
+
+  .facts {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+
+    & > div {
+      padding: 10px 0;
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      border-top: 1px solid var(--border-subtle);
+
+      @media (max-width: 640px) {
+        padding: 8px 0;
+      }
+
+      &:first-child {
+        border-top: none;
+        padding-top: 0;
+      }
+
+      &:last-child {
+        padding-bottom: 0;
+      }
+    }
+
+    & dt {
+      color: var(--text-muted);
+      font-size: var(--text-sm);
+    }
+
+    & dd {
+      margin: 0;
+      text-align: right;
+      font-size: var(--text-sm);
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      color: var(--text-primary);
+      overflow-wrap: anywhere;
+    }
+  }
+
+  .note {
+    white-space: pre-wrap;
+    font-weight: 400 !important;
+  }
+
+  .panelHeader {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .panelControls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .priceTop {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 8px 16px;
+    margin-bottom: 16px;
+
+    & > :first-child {
+      flex: 1 1 18rem;
+      min-width: 0;
+    }
+  }
+}

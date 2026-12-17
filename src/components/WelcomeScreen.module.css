@@ -1,0 +1,281 @@
+@layer components {
+  .page {
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    background-color: var(--bg-app);
+    color: var(--text-primary);
+  }
+
+  .topbar {
+    height: var(--header-height);
+    flex-shrink: 0;
+  }
+
+  .topbarInner {
+    height: 100%;
+    max-width: var(--site-max-width);
+    margin: 0 auto;
+    padding-inline: var(--site-gutter);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+
+  .tools {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .brand {
+    margin: 0;
+  }
+
+  .brandName {
+    font-family: var(--font-display);
+    font-size: var(--text-brand);
+    font-weight: 800;
+    letter-spacing: -0.04em;
+    color: var(--text-primary);
+  }
+
+  .main {
+    flex: 1;
+    width: 100%;
+    max-width: var(--site-max-width);
+    margin: 0 auto;
+    padding: clamp(0.75rem, 2.5vh, 2rem) var(--site-gutter) clamp(0.75rem, 2.5vh, 2rem);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(0.75rem, 2.5vh, 1.5rem);
+  }
+
+  .hero {
+    width: 100%;
+    max-width: 52rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .headline {
+    margin: 0;
+    font-size: clamp(1.75rem, 4.5vh + 0.5rem, 2.75rem);
+    font-weight: 800;
+    line-height: 1.08;
+    letter-spacing: -0.045em;
+    color: var(--text-primary);
+    text-wrap: balance;
+  }
+
+  .lead {
+    margin: 10px 0 0;
+    max-width: 38rem;
+    font-size: var(--text-base);
+    line-height: 1.5;
+    color: var(--text-secondary);
+    text-wrap: pretty;
+
+    & code {
+      font-family: var(--font-mono);
+      font-size: 0.875em;
+      color: var(--text-primary);
+      background-color: var(--bg-surface-muted);
+      border-radius: var(--radius-sm);
+      padding: 2px 6px;
+    }
+  }
+
+  .actionButtons {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 8px;
+  }
+
+  .status {
+    min-height: 1.25rem;
+    margin-top: 6px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: var(--text-sm);
+    color: var(--text-muted);
+  }
+
+  .spinner {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    border: 2px solid var(--border-strong);
+    border-top-color: var(--accent-vivid);
+    animation: spin 0.8s linear infinite;
+  }
+
+  @keyframes spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  .errorBox {
+    width: 100%;
+    margin-top: 8px;
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+
+    & strong {
+      font-weight: 600;
+    }
+  }
+
+  .errorCode {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    opacity: 0.85;
+  }
+
+  .dropzone {
+    width: 100%;
+    max-width: 40rem;
+    padding: clamp(1rem, 3vh, 1.75rem) clamp(1rem, 4vw, 2rem);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 6px;
+    background-color: var(--bg-surface-muted);
+    border: 2px dashed var(--border-control);
+    border-radius: var(--radius-xl);
+    cursor: pointer;
+    transition:
+      background-color 150ms var(--ease-out),
+      border-color 150ms var(--ease-out);
+
+    &:hover {
+      border-color: var(--accent-primary);
+      background-color: var(--bg-surface-hover);
+    }
+
+    &.dragging {
+      background-color: var(--accent-subtle);
+      border-color: var(--accent-vivid);
+      border-style: solid;
+    }
+  }
+
+  .dropIcon {
+    width: 40px;
+    height: 40px;
+    margin-bottom: 4px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background-color: var(--bg-app);
+    border: 1px solid var(--border-subtle);
+    color: var(--text-primary);
+  }
+
+  .dropTitle {
+    margin: 0;
+    font-size: var(--text-base);
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    color: var(--text-primary);
+  }
+
+  .dropHint {
+    margin: 0 0 8px;
+    max-width: 30rem;
+    font-size: var(--text-h2);
+    line-height: 1.45;
+    color: var(--text-muted);
+  }
+
+  .textTrigger {
+    appearance: none;
+    border: none;
+    background: none;
+    padding: 0;
+    font: inherit;
+    font-weight: 600;
+    color: var(--accent-link);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    cursor: pointer;
+
+    &:hover:not(:disabled) {
+      text-decoration-thickness: 2px;
+    }
+
+    &:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+  }
+
+  .alternative {
+    margin: 0;
+    display: inline-flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: baseline;
+    gap: 6px;
+    font-size: var(--text-base);
+    color: var(--text-muted);
+  }
+
+  .features {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    max-width: 56rem;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(12px, 2vw, 20px);
+    margin-top: 0;
+
+    @media (max-width: 760px) {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .card {
+    padding: clamp(0.875rem, 2vh, 1.25rem);
+    background-color: var(--bg-surface-muted);
+    border-radius: var(--radius-xl);
+  }
+
+  .cardTitle {
+    margin: 0 0 4px;
+    font-size: var(--text-base);
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    color: var(--text-primary);
+  }
+
+  .cardText {
+    margin: 0;
+    font-size: var(--text-body);
+    line-height: 1.5;
+    color: var(--text-secondary);
+  }
+
+  .storageNote {
+    margin: 12px 0 0;
+    font-size: var(--text-xs);
+    color: var(--text-muted);
+    text-align: center;
+  }
+}
